@@ -22,4 +22,5 @@ urlpatterns = [
     path("", include("witaj.urls")),
     path("", include("frontend_demo.urls")),
     path("", include("taskboard.urls")),
+    path("", include("boardgames.urls")),
 ]

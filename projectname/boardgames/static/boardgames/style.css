@@ -1,0 +1,120 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+  margin: 0;
+  color: #1f2937;
+}
+
+header {
+  background-color: #2f855a;
+  color: white;
+  text-align: center;
+  padding: 1em;
+}
+
+main {
+  max-width: 720px;
+  margin: 2em auto;
+  padding: 1.5em;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.intro {
+  color: #4a5568;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  flex-wrap: wrap;
+  margin-bottom: 1em;
+}
+
+button, select {
+  cursor: pointer;
+  border: 1px solid #2f855a;
+  background-color: white;
+  color: #2f855a;
+  border-radius: 4px;
+  padding: 0.5em 0.8em;
+  font-size: 1em;
+}
+
+#load-btn {
+  background-color: #2f855a;
+  color: white;
+}
+
+#load-btn:hover {
+  background-color: #276749;
+}
+
+.loading {
+  color: #2b6cb0;
+}
+
+.error {
+  padding: 0.6em;
+  border-radius: 4px;
+  background-color: #fed7d7;
+  color: #9b2c2c;
+}
+
+.empty {
+  color: #718096;
+  text-align: center;
+}
+
+#game-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1em;
+}
+
+.game {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1em;
+}
+
+.game h3 {
+  margin: 0 0 0.3em;
+}
+
+.game.unavailable {
+  background-color: #fff5f5;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #c6f6d5;
+  color: #22543d;
+  border-radius: 999px;
+  padding: 0.1em 0.7em;
+  font-size: 0.85em;
+  margin-bottom: 0.4em;
+}
+
+.description {
+  color: #4a5568;
+}
+
+.status {
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 1em;
+    padding: 1em;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

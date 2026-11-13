@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolekcja gier planszowych</title>
+  <link rel="stylesheet" href="{% static 'boardgames/style.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Kolekcja gier planszowych</h1>
+  </header>
+
+  <main>
+    <p class="intro">
+      Domowa biblioteczka gier planszowych. Kliknij przycisk, aby pobrać listę gier
+      z bazy danych przez API. Wyniki można przefiltrować po dostępności gry.
+    </p>
+
+    <div class="toolbar">
+      <button type="button" id="load-btn">Wczytaj dane</button>
+      <label for="availability-filter">Filtr:</label>
+      <select id="availability-filter">
+        <option value="">Wszystkie</option>
+        <option value="true">Dostępne</option>
+        <option value="false">Wypożyczone</option>
+      </select>
+    </div>
+
+    <p id="loading" class="loading" hidden>Wczytywanie danych...</p>
+    <p id="error" class="error" hidden></p>
+    <p id="empty" class="empty" hidden>Brak gier spełniających kryteria.</p>
+
+    <ul id="game-list"></ul>
+  </main>
+
+  <script src="{% static 'boardgames/app.js' %}"></script>
+</body>
+</html>
