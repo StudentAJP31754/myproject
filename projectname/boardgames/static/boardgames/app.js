@@ -1,4 +1,5 @@
 const API_URL = '/api/gry/';
+const ADD_API_URL = '/api/gry/dodaj/';
 
 const loadButton = document.getElementById('load-btn');
 const filterSelect = document.getElementById('availability-filter');
@@ -7,6 +8,8 @@ const loadingInfo = document.getElementById('loading');
 const errorInfo = document.getElementById('error');
 const emptyInfo = document.getElementById('empty');
 const featuredBox = document.getElementById('featured');
+const gameForm = document.getElementById('game-form');
+const formMessage = document.getElementById('form-message');
 
 function showLoading() {
   loadingInfo.hidden = false;
@@ -104,6 +107,54 @@ async function loadGames() {
     showError('Nie udało się pobrać listy gier: ' + error.message);
   }
 }
+
+function showFormMessage(text, isError) {
+  formMessage.textContent = text;
+  formMessage.classList.toggle('error', isError);
+  formMessage.classList.toggle('success', !isError);
+}
+
+gameForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(gameForm);
+  const csrf = gameForm.querySelector('[name=csrfmiddlewaretoken]').value;
+
+  const data = {
+    name: formData.get('name'),
+    category: formData.get('category'),
+    description: formData.get('description'),
+    min_players: Number(formData.get('min_players')),
+    max_players: Number(formData.get('max_players')),
+    playtime_minutes: Number(formData.get('playtime_minutes')),
+    rating: formData.get('rating') ? Number(formData.get('rating')) : null,
+    condition: formData.get('condition'),
+    is_available: formData.get('is_available') === 'on',
+  };
+
+  try {
+    const response = await fetch(ADD_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrf,
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Nie udało się dodać gry.');
+    }
+
+    showFormMessage(`Dodano grę: ${result.item.name}.`, false);
+    gameForm.reset();
+    await loadGames();
+  } catch (error) {
+    showFormMessage(error.message, true);
+  }
+});
 
 loadButton.addEventListener('click', loadGames);
 filterSelect.addEventListener('change', loadGames);

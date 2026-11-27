@@ -35,6 +35,51 @@
     <div id="featured" class="featured" hidden></div>
 
     <ul id="game-list"></ul>
+
+    <h2>Dodaj nową grę</h2>
+    <form id="game-form">
+      {% csrf_token %}
+      <label>Nazwa:
+        <input type="text" name="name" required>
+      </label>
+      <label>Kategoria:
+        <select name="category" required>
+          <option value="strategy">Strategiczna</option>
+          <option value="party">Imprezowa</option>
+          <option value="family" selected>Rodzinna</option>
+          <option value="card">Karciana</option>
+          <option value="cooperative">Kooperacyjna</option>
+        </select>
+      </label>
+      <label>Opis:
+        <textarea name="description"></textarea>
+      </label>
+      <label>Minimalna liczba graczy:
+        <input type="number" name="min_players" min="1" value="1" required>
+      </label>
+      <label>Maksymalna liczba graczy:
+        <input type="number" name="max_players" min="1" value="4" required>
+      </label>
+      <label>Czas gry (min):
+        <input type="number" name="playtime_minutes" min="1" value="30" required>
+      </label>
+      <label>Ocena (1-10, opcjonalnie):
+        <input type="number" name="rating" min="1" max="10">
+      </label>
+      <label>Stan egzemplarza:
+        <select name="condition" required>
+          <option value="new">Nowa</option>
+          <option value="used" selected>Używana</option>
+          <option value="damaged">Uszkodzona</option>
+        </select>
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" name="is_available" checked>
+        Dostępna
+      </label>
+      <button type="submit">Dodaj</button>
+    </form>
+    <p id="form-message" role="status"></p>
   </main>
 
   <script src="{% static 'boardgames/app.js' %}"></script>

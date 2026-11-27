@@ -119,6 +119,55 @@ button, select {
   font-weight: bold;
 }
 
+#game-form {
+  display: grid;
+  gap: 0.8em;
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px solid #e2e8f0;
+}
+
+#game-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+#game-form label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  font-weight: normal;
+}
+
+#game-form input,
+#game-form select,
+#game-form textarea {
+  font: inherit;
+  padding: 0.5em;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+}
+
+#game-form button[type="submit"] {
+  justify-self: start;
+  background-color: #2f855a;
+  color: white;
+}
+
+#game-form button[type="submit"]:hover {
+  background-color: #276749;
+}
+
+#form-message.success {
+  color: #22543d;
+}
+
+#form-message.error {
+  color: #9b2c2c;
+}
+
 @media (max-width: 600px) {
   main {
     margin: 1em;
