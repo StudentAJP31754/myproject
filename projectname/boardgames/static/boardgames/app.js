@@ -6,6 +6,7 @@ const list = document.getElementById('game-list');
 const loadingInfo = document.getElementById('loading');
 const errorInfo = document.getElementById('error');
 const emptyInfo = document.getElementById('empty');
+const featuredBox = document.getElementById('featured');
 
 function showLoading() {
   loadingInfo.hidden = false;
@@ -45,12 +46,33 @@ function createGameElement(game) {
   description.className = 'description';
   description.textContent = game.description;
 
+  const rating = document.createElement('p');
+  rating.className = 'rating';
+  rating.textContent = game.rating ? `Ocena: ${game.rating}/10` : 'Ocena: brak';
+
+  const condition = document.createElement('p');
+  condition.textContent = `Stan egzemplarza: ${game.condition_display}`;
+
   const status = document.createElement('p');
   status.className = 'status';
   status.textContent = game.is_available ? 'Dostępna' : 'Niedostępna';
 
-  li.append(name, category, players, time, description, status);
+  li.append(name, category, players, time, description, rating, condition, status);
   return li;
+}
+
+function renderFeatured(featured) {
+  featuredBox.replaceChildren();
+  if (!featured) {
+    featuredBox.hidden = true;
+    return;
+  }
+  const title = document.createElement('strong');
+  title.textContent = `Polecana gra: ${featured.name}`;
+  const info = document.createElement('span');
+  info.textContent = ` (ocena ${featured.rating}/10)`;
+  featuredBox.append(title, info);
+  featuredBox.hidden = false;
 }
 
 function renderGames(games) {
@@ -77,6 +99,7 @@ async function loadGames() {
     const data = await response.json();
     hideStatusMessages();
     renderGames(data.items);
+    renderFeatured(data.featured);
   } catch (error) {
     showError('Nie udało się pobrać listy gier: ' + error.message);
   }

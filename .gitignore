@@ -3,3 +3,10 @@ venv/
 *.pyc
 
 staticfiles/
+
+*.md
+.env
+.env.*
+*.pem
+*.key
+secrets.json

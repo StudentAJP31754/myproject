@@ -68,6 +68,18 @@ button, select {
   text-align: center;
 }
 
+.featured {
+  background-color: #c6f6d5;
+  color: #22543d;
+  border-radius: 6px;
+  padding: 0.7em 1em;
+  margin-bottom: 1em;
+}
+
+.rating {
+  font-weight: bold;
+}
+
 #game-list {
   list-style: none;
   padding: 0;

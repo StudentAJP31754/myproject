@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,7 +21,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-%di_$_r0jles*+8s%wq1_rmgcgz#+ulx31-6hob(*3u7v7bhi@'
+# Set DJANGO_SECRET_KEY in the environment (e.g. in a local .env, never committed)
+# for real deployments. The fallback below is for local development only.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    '=^o!*^=9(38mnhx67pngn7a*u&qy3f193r@&3_g18dxv=s96+8',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

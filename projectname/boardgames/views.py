@@ -9,8 +9,10 @@ def index(request):
 
 
 def game_list(request):
-    games = BoardGame.objects.all()
+    # ORM: order_by - najwyżej oceniane gry na górze listy
+    games = BoardGame.objects.all().order_by('-rating', 'name')
 
+    # ORM: filter - zawężenie wyników wg dostępności i kategorii z parametrów URL
     available = request.GET.get('available')
     if available is not None:
         if available.lower() == 'true':
@@ -22,4 +24,15 @@ def game_list(request):
     if category:
         games = games.filter(category=category)
 
-    return JsonResponse({'items': [game.to_dict() for game in games]})
+    # ORM: wycinek [:N] - ograniczenie liczby zwracanych rekordów parametrem ?limit=
+    limit = request.GET.get('limit')
+    if limit is not None and limit.isdigit():
+        games = games[:int(limit)]
+
+    # ORM: filter + order_by + first() - wyłonienie jednej, najwyżej ocenianej dostępnej gry
+    featured = BoardGame.objects.filter(is_available=True, rating__isnull=False).order_by('-rating').first()
+
+    return JsonResponse({
+        'items': [game.to_dict() for game in games],
+        'featured': featured.to_dict() if featured else None,
+    })
